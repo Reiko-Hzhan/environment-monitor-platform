@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  mqtt:
+    username: ${MQTT_USERNAME}
+    password: ${MQTT_PASSWORD}
+    url: ${MQTT_URL}
+    sub-client-id: backend_sub_${random.uuid}
+    pub-client-id: backend_pub_${random.uuid}
+    sub-topics: iot/device/+/register,iot/device/+/data,iot/device/+/status,iot/device/+/ack,iot/device/+/+/ack
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath*:mapper/*Mapper.xml
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION:86400000}   # 24小时
+
+ai:
+  api:
+    url: https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions
+    api-key: ${AI_API_KEY}
+    model: ${AI_MODEL}
+
+logging:
+  level:
+    com.environment.backend: DEBUG
+    com.environment.backend.controller: DEBUG
+    org.springframework.web: DEBUG
+
+device:
+  offline:
+    timeout: 120

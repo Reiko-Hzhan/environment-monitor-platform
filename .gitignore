@@ -1,0 +1,56 @@
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+
+# IDE and editor metadata
+.idea/
+.vscode/
+*.user
+*.suo
+*.uvguix.*
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# PlatformIO
+.pio/
+
+# Keil / STM32 generated files
+**/Objects/
+**/Listings/
+*.o
+*.d
+*.crf
+*.axf
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+*.lnp
+*.sct
+*.dep
+*.iex
+*.build_log.htm
+
